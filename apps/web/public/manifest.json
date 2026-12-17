@@ -1,0 +1,9 @@
+{
+  "name": "POS Kasir Kejora",
+  "short_name": "Kasir Kejora",
+  "description": "Sistem Kasir POS Terintegrasi Minimarket Kejora",
+  "start_url": "/pos",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb"
+}

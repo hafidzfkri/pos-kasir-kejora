@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Theme — Administration (#F7F7F5 / #FFFFFF / #222222 / #777777 / #E7E5E1) */
+  --background: hsl(60 11% 96.5%);
+  --foreground: hsl(0 0% 13.3%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 13.3%);
+  --primary: hsl(22 80% 55.3%);
+  --primary-deep: hsl(20 68.5% 46.1%);
+  --primary-soft: hsl(27 100% 95.7%);
+  --primary-foreground: hsl(0 0% 100%);
+  --muted: hsl(40 15% 94.5%);
+  --muted-foreground: hsl(0 0% 46.7%);
+  --border: hsl(40 12% 89.4%);
+
+  /* Semantic Colors */
+  --success: hsl(155 63.2% 37.3%);
+  --warning: hsl(34 80.4% 56.1%);
+  --danger: hsl(0 65.1% 57.3%);
+  --info: hsl(212 63% 54.5%);
+}
+
+.dark {
+  /* Dark Theme — Operational POS (#202020 / #292929 / #303030 / #FFFFFF / #A3A3A3 / #3C3C3C) */
+  --background: hsl(0 0% 12.5%);
+  --foreground: hsl(0 0% 100%);
+  --card: hsl(0 0% 16.1%);
+  --card-foreground: hsl(0 0% 100%);
+  --primary: hsl(22 80% 55.3%);
+  --primary-deep: hsl(20 68.5% 46.1%);
+  --primary-soft: hsl(22 45% 18%);
+  --primary-foreground: hsl(0 0% 100%);
+  --muted: hsl(0 0% 18.8%);
+  --muted-foreground: hsl(0 0% 63.9%);
+  --border: hsl(0 0% 23.5%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  *:focus-visible {
+    outline: 2px solid #E87532;
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light Administration Card Surface */
+.kejora-card {
+  background: #FFFFFF;
+  border: 1px solid #E7E5E1;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px 0 rgba(34, 34, 34, 0.04);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.kejora-card-hover:hover {
+  border-color: #D4D1CB;
+  box-shadow: 0 4px 12px -2px rgba(34, 34, 34, 0.06), 0 1px 2px 0 rgba(34, 34, 34, 0.04);
+}
+
+/* Dark Operational POS Card Surface */
+.kejora-pos-card {
+  background: #292929;
+  border: 1px solid #3C3C3C;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.22);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.kejora-pos-card-hover:hover {
+  border-color: #E87532;
+  background: #2D2D2D;
+}
+
+/* Tactile Micro-Interaction */
+.btn-tactile {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+}
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* Keyboard Shortcut KBD Badge */
+.pos-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 4px;
+  border: 1px solid #D6D3CD;
+  background: #F2F0EC;
+  color: #555555;
+}
+
+.pos-kbd-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 4px;
+  border: 1px solid #4A4A4A;
+  background: #333333;
+  color: #D4D4D4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kejora-card,
+  .kejora-pos-card,
+  .btn-tactile,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Clean Thin Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 120, 0.55);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #thermal-receipt,
+  #thermal-receipt * {
+    visibility: visible;
+  }
+  #thermal-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58mm;
+  }
+}

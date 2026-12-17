@@ -1,0 +1,19 @@
+{
+  "name": "pos-kasir-kejora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Integrated Minimarket Point of Sale (POS) - Minimarket Kejora",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace=apps/api",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "db:generate": "npm run db:generate --workspace=apps/api",
+    "db:migrate": "npm run db:migrate --workspace=apps/api",
+    "db:seed": "npm run db:seed --workspace=apps/api",
+    "db:studio": "npm run db:studio --workspace=apps/api",
+    "typecheck": "npx tsc --noEmit -p apps/api/tsconfig.json && npx tsc --noEmit -p apps/web/tsconfig.json",
+    "build": "npm run build --workspace=apps/api && npm run build --workspace=apps/web"
+  }
+}
