@@ -27,3 +27,9 @@ pnpm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# AI Agent & Build Caches
+.agent/
+__pycache__/
+*.pyc
+*.tsbuildinfo
